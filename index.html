@@ -1,25 +1,259 @@
-# SolBridge Global
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolBridge Global — Low-Cost Financial Bridge on Solana</title>
+  <meta name="description" content="Open-source cross-border financial bridge built on Solana for near-zero fee settlements and transparent public-good infrastructure." />
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #10151f;
+      --surface-hover: #161d2b;
+      --text: #edf2f7;
+      --muted: #94a3b8;
+      --accent: #14f195;
+      --accent2: #9945ff;
+      --border: #1e293b;
+    }
 
-> Transparent, low-cost financial bridge connecting everyday financial services to Solana.
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
 
-SolBridge Global is an open-source, security-first platform built to eliminate excessive cross-border settlement fees by routing local payment rails through the Solana blockchain.
+    html { scroll-behavior: smooth; }
 
-## Live Demo & Repository
-- **Website:** https://21abdou.github.io/Solbridge-global/
-- **Repository:** https://github.com/21abdou/Solbridge-global
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(153, 69, 255, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(20, 241, 149, 0.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-## Core Pillars
-- **Radical Cost Reduction:** Sub-second finality and near-zero fees on Solana.
-- **Full Transparency:** Open-source architecture and publicly verifiable on-chain settlement flows.
-- **Enterprise-Grade Security:** Self-custody design, independent smart contract audits, and multi-sig treasury governance.
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-## Grant Milestones ($25,000 Roadmap)
-1. **Milestone 1 — Architecture & Devnet MVP ($5,000)** *(In Progress)*
-   - Open-source GitHub repository, transparent fee-routing architecture, and web MVP deployed on Solana Devnet.
-2. **Milestone 2 — Security Audit & Mainnet Launch ($10,000)** *(Planned)*
-   - Independent smart contract security audit, multi-sig treasury controls, and SolBridge Global v1.0 Mainnet launch.
-3. **Milestone 3 — Global Adoption & SDKs ($10,000)** *(Planned)*
-   - 1,000+ active wallets across 3+ regions, $100,000+ cumulative settlement volume within 90 days, and open-source SDKs for merchant/fintech partners.
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+      background: rgba(8, 11, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-## License
-Open-source public good for the global Solana ecosystem.
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px; color: var(--text); text-decoration: none; }
+    .logo span { background: linear-gradient(90deg, var(--accent2), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-github { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text) !important; font-weight: 600; }
+
+    .hero { padding: 84px 0 60px; text-align: center; }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(20, 241, 149, 0.08); color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 20px; border: 1px solid rgba(20, 241, 149, 0.25); }
+    h1 { font-size: 2.9rem; line-height: 1.12; margin-bottom: 20px; letter-spacing: -1.2px; }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 700px; margin: 0 auto 32px; }
+
+    .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn { padding: 12px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 0.95rem; transition: transform 0.15s, opacity 0.15s; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(90deg, var(--accent2), var(--accent)); color: #080b10; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; max-width: 780px; margin: 0 auto; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); }
+
+    section { padding: 68px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.95rem; margin-bottom: 12px; text-align: center; letter-spacing: -0.5px; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 650px; margin: 0 auto 40px; font-size: 1rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.2s, background 0.2s; }
+    .card:hover { border-color: rgba(20, 241, 149, 0.35); background: var(--surface-hover); }
+    .card-step { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent2); margin-bottom: 8px; }
+    .card h3 { margin-bottom: 10px; color: var(--text); font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    .roadmap-wrap { max-width: 740px; margin: 0 auto; }
+    .milestone { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent2); border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
+    .milestone-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .milestone h4 { color: var(--text); font-size: 1.05rem; }
+    .status-tag { font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(153, 69, 255, 0.15); color: #d8b4fe; }
+    .status-active { background: rgba(20, 241, 149, 0.12); color: var(--accent); }
+    .milestone p { color: var(--muted); font-size: 0.94rem; }
+
+    footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.9rem; }
+    .footer-links { margin-bottom: 14px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 2.05rem; }
+      .hero { padding: 56px 0 40px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">SolBridge <span>Global</span></a>
+        <div class="nav-links">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#pillars">Pillars</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#security">Security</a>
+          <a href="https://github.com/21abdou/Solbridge-global" target="_blank" rel="noopener" class="nav-github">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <div class="badge">Built on Solana • Open-Source Public Good</div>
+        <h1>Connecting Everyday Finance<br />to Solana at Near-Zero Cost</h1>
+        <p>SolBridge Global is a transparent, security-first platform designed to cut excessive cross-border settlement fees and bridge local financial rails directly onto the Solana blockchain.</p>
+        <div class="btn-group">
+          <a href="#roadmap" class="btn btn-primary">View Roadmap</a>
+          <a href="https://github.com/21abdou/Solbridge-global" target="_blank" rel="noopener" class="btn btn-secondary">Inspect GitHub Repo</a>
+        </div>
+
+        <div class="stats">
+          <div>
+            <div class="stat-value">&lt; 1 sec</div>
+            <div class="stat-label">Target Settlement Speed</div>
+          </div>
+          <div>
+            <div class="stat-value">&lt; $0.001</div>
+            <div class="stat-label">Est. Network Fee (Solana)</div>
+          </div>
+          <div>
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Open-Source Architecture</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <h2>How the Bridge Works</h2>
+        <p class="section-sub">A simple, auditable settlement flow from local currencies to global liquidity.</p>
+        <div class="grid">
+          <div class="card">
+            <span class="card-step">Step 01</span>
+            <h3>Initiate Transfer</h3>
+            <p>Users or merchants initiate a transfer using familiar local payment rails with upfront, transparent FX and fee visibility.</p>
+          </div>
+          <div class="card">
+            <span class="card-step">Step 02</span>
+            <h3>Solana Routing</h3>
+            <p>Value is settled over Solana in fractions of a second via verifiable smart-contract routing, eliminating costly intermediary banks.</p>
+          </div>
+          <div class="card">
+            <span class="card-step">Step 03</span>
+            <h3>Instant Settlement</h3>
+            <p>Recipients receive funds directly in their self-custody wallet or supported local payout rail with on-chain proof of delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars">
+      <div class="container">
+        <h2>Core Pillars</h2>
+        <p class="section-sub">Shifting perception of blockchain from speculation to an everyday, reliable financial utility.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Radical Cost Reduction</h3>
+            <p>Leveraging Solana’s sub-second finality and near-zero transaction fees to bring cross-border settlement costs down from 5%–10% to fractions of a cent.</p>
+          </div>
+          <div class="card">
+            <h3>Full Transparency</h3>
+            <p>Open-source architecture and publicly verifiable on-chain settlement flows so every user, merchant, and auditor can verify transactions in real time.</p>
+          </div>
+          <div class="card">
+            <h3>Enterprise-Grade Security</h3>
+            <p>Self-custody design, independent smart contract audits, and multi-signature treasury governance to keep user funds protected at every step.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="container">
+        <h2>Grant Milestones ($25,000 Roadmap)</h2>
+        <p class="section-sub">Structured for measurable product delivery and global adoption.</p>
+        <div class="roadmap-wrap">
+          <div class="milestone">
+            <div class="milestone-top">
+              <h4>Milestone 1 — Architecture &amp; Devnet MVP ($5,000)</h4>
+              <span class="status-tag status-active">In Progress</span>
+            </div>
+            <p>Open-source GitHub repository, transparent fee-routing smart contract architecture, and functional web MVP deployed on Solana Devnet.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-top">
+              <h4>Milestone 2 — Security Audit &amp; Mainnet Launch ($10,000)</h4>
+              <span class="status-tag">Planned</span>
+            </div>
+            <p>Independent smart contract security audit, multi-sig treasury controls, and SolBridge Global v1.0 Mainnet launch with local-rail documentation.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-top">
+              <h4>Milestone 3 — Global Adoption &amp; SDKs ($10,000)</h4>
+              <span class="status-tag">Planned</span>
+            </div>
+            <p>1,000+ active wallets across 3+ regions, $100,000+ cumulative settlement volume within 90 days, and open-source SDKs for 2+ merchant/fintech partners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="container">
+        <h2>Built for Public Good</h2>
+        <p class="section-sub">All core smart contracts, routing scripts, and integration guides are released openly for the global Solana ecosystem.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Non-Custodial by Design</h3>
+            <p>Users maintain full control over their keys and funds during settlement without centralized lock-ins.</p>
+          </div>
+          <div class="card">
+            <h3>Verifiable Open Source</h3>
+            <p>Public repository structure allowing developers and grant reviewers to inspect every line of code and commit history.</p>
+          </div>
+          <div class="card">
+            <h3>Devnet First Testing</h3>
+            <p>All routing logic and interface updates are tested thoroughly on Solana Devnet before Mainnet deployment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/21abdou/Solbridge-global" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="#roadmap">Grant Roadmap</a>
+        <a href="#security">Security</a>
+      </div>
+      <p>© 2026 SolBridge Global • Building accessible, transparent finance on Solana.</p>
+    </div>
+  </footer>
+</body>
+</html>
